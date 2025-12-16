@@ -1,0 +1,82 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it is used for seeding data.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      role: "member",
+      createdAt: "2024-01-01T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      role: "admin",
+      createdAt: "2024-01-02T00:00:00Z"
+    }
+  ])
+  communityAsset_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      name: "Community Park",
+      type: "Park",
+      createdAt: "2024-01-03T00:00:00Z",
+      locationCoordinates: "34.0522,-118.2437"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440003",
+      name: "Community Center",
+      type: "Building",
+      createdAt: "2024-01-04T00:00:00Z",
+      locationCoordinates: "34.0522,-118.2437"
+    }
+  ])
+  project_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440004",
+      name: "Park Renovation",
+      projectType: "Renovation",
+      status: "In Progress",
+      startDate: "2024-02-01",
+      estimatedCost: 10000.00,
+      createdAt: "2024-01-05T00:00:00Z"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440005",
+      name: "Center Expansion",
+      projectType: "Expansion",
+      status: "Planned",
+      startDate: "2024-03-01",
+      estimatedCost: 50000.00,
+      createdAt: "2024-01-06T00:00:00Z"
+    }
+  ])
+  projectAsset_insertMany(data: [
+    {
+      projectId: "850e8400-e29b-41d4-a716-446655440004",
+      communityAssetId: "650e8400-e29b-41d4-a716-446655440002",
+      createdAt: "2024-01-07T00:00:00Z",
+      impactDescription: "Improving park quality"
+    },
+    {
+      projectId: "950e8400-e29b-41d4-a716-446655440005",
+      communityAssetId: "750e8400-e29b-41d4-a716-446655440003",
+      createdAt: "2024-01-08T00:00:00Z",
+      impactDescription: "Expanding center capacity"
+    }
+  ])
+  projectUpdate_insertMany(data: [
+    {
+      projectId: "850e8400-e29b-41d4-a716-446655440004",
+      description: "Park renovation is underway.",
+      updateDate: "2024-02-15",
+      createdAt: "2024-02-16T00:00:00Z"
+    },
+    {
+      projectId: "950e8400-e29b-41d4-a716-446655440005",
+      description: "Center expansion is in planning.",
+      updateDate: "2024-03-15",
+      createdAt: "2024-03-16T00:00:00Z"
+    }
+  ])
+}

@@ -1,0 +1,45 @@
+type CommunityAsset @table {
+  name: String!
+  type: String!
+  description: String
+  locationCoordinates: String
+  imageUrl: String
+  createdAt: Timestamp!
+}
+
+type Project @table {
+  name: String!
+  projectType: String!
+  status: String!
+  estimatedCost: Float!
+  startDate: Date!
+  endDate: Date
+  actualCost: Float
+  description: String
+  createdAt: Timestamp!
+}
+
+type ProjectAsset @table(key: ["project", "communityAsset"]) {
+  project: Project!
+  communityAsset: CommunityAsset!
+  impactDescription: String
+  createdAt: Timestamp!
+}
+
+type ProjectUpdate @table {
+  project: Project!
+  updateDate: Date!
+  description: String!
+  imageUrl: String
+  author: String
+  createdAt: Timestamp!
+}
+
+type User @table {
+  username: String!
+  email: String!
+  role: String!
+  displayName: String
+  photoUrl: String
+  createdAt: Timestamp!
+}

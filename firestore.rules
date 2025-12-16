@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read/write their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Allow admins to update other users' documents (so admin UI can set `role`).
+      allow update: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).exists &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Reports rules
+    match /reports/{reportId} {
+      // Users can create reports
+      allow create: if request.auth != null;
+      
+      // Users can read all reports
+      allow read: if request.auth != null;
+      
+      // Users can update only their own reports
+      allow update: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+      
+      // Admins can update any report
+      allow update: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).exists &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      
+      // Users can delete only their own reports
+      allow delete: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+    }
+    
+    // Emergency numbers (admin-managed configuration)
+    match /emergency_numbers/{docId} {
+      // Any authenticated user can read emergency numbers
+      allow read: if request.auth != null;
+
+      // Only users with role == 'admin' may create, update, or delete
+      allow create, update, delete: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).exists
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

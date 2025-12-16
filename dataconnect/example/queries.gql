@@ -1,0 +1,53 @@
+mutation AddNewProject(
+  $name: String!
+  $projectType: String!
+  $startDate: Date!
+  $estimatedCost: Float!
+  $status: String!
+  $description: String
+  $endDate: Date
+  $actualCost: Float
+) @auth(level: USER) {
+  project_insert(
+    data: {
+      name: $name
+      projectType: $projectType
+      startDate: $startDate
+      estimatedCost: $estimatedCost
+      status: $status
+      description: $description
+      endDate: $endDate
+      actualCost: $actualCost
+    }
+  )
+}
+
+query ListAllCommunityAssets @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  communityAssets {
+    id
+    name
+    type
+    description
+    imageUrl
+    locationCoordinates
+    createdAt
+  }
+}
+
+mutation UpdateProjectStatus($id: UUID!, $status: String!) @auth(level: USER) {
+  project_update(key: { id: $id }, data: { status: $status })
+}
+
+query ListProjectsByName($name: String!) @auth(level: USER) {
+  projects(where: { name: { eq: $name } }) {
+    id
+    name
+    projectType
+    startDate
+    estimatedCost
+    status
+    description
+    endDate
+    actualCost
+  }
+}
